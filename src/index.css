@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Inter Local";
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Local";
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DaCapo CJK";
+  src: url("./assets/fonts/dacapo-ui-sc.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+FF00-FFEF;
+}
+
+/* White surfaces on a quiet grey desk. Ink carries structure; violet is kept for switches, links and focus.
+   The pink-violet light belongs to things that are running, with a faint hint of it on the start trigger. */
+:root {
+  color-scheme: light;
+  --bg: #f4f4f6;
+  --bg-2: #eaecef;
+  --rail: #ffffff;
+  --chrome: #ffffff;
+  --nav: #ffffff;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-2: #f5f5f7;
+  --elevated: #ffffff;
+  --line: #eaecef;
+  --line-strong: #d5d7de;
+  --fg: #18181b;
+  --fg-2: #4e4e56;
+  --fg-3: #6e6e78;
+  --primary: #18181b;
+  --primary-hover: #2d2d33;
+  --primary-fg: #ffffff;
+  --accent: #7c4fe0;
+  --accent-strong: #6a3fd0;
+  --accent-soft: #f2eefd;
+  --accent-fg: #ffffff;
+  --pink: #ea6bcb;
+  --iris: #7fa8ff;
+  --star: #ea6bcb;
+  --ok: #1a7f56;
+  --warn: #9a6200;
+  --err: #c0344d;
+  --info: #3566b8;
+  --log-bg: #f6f6f8;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 0 0 1px rgba(24, 24, 27, 0.055),
+    0 1px 2px rgba(24, 24, 27, 0.045), 0 10px 24px -14px rgba(24, 24, 27, 0.12);
+  --shadow-btn: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 0 0 1px rgba(24, 24, 27, 0.08),
+    0 2px 5px rgba(24, 24, 27, 0.08), 0 8px 16px -8px rgba(24, 24, 27, 0.14);
+  --shadow-pop: 0 0 0 1px rgba(24, 24, 27, 0.07), 0 4px 10px rgba(24, 24, 27, 0.06),
+    0 20px 44px -12px rgba(24, 24, 27, 0.22);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #111113;
+  --bg-2: #242429;
+  --rail: #161619;
+  --chrome: #161619;
+  --nav: #18181c;
+  --surface: #18181c;
+  --surface-solid: #18181c;
+  --surface-2: #202025;
+  --elevated: #1e1e23;
+  --line: #29292f;
+  --line-strong: #3b3b43;
+  --fg: #f4f4f5;
+  --fg-2: #b8b8c2;
+  --fg-3: #8f8f9a;
+  --primary: #f4f4f5;
+  --primary-hover: #ffffff;
+  --primary-fg: #18181b;
+  --accent: #b79dff;
+  --accent-strong: #c9b6ff;
+  --accent-soft: #2b2545;
+  --accent-fg: #17131f;
+  --pink: #f08ad8;
+  --iris: #8fb3ff;
+  --star: #f08ad8;
+  --ok: #6fd3a3;
+  --warn: #e8bd72;
+  --err: #f593a5;
+  --info: #93b8ff;
+  --log-bg: #131316;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.045) inset, 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 12px 28px -16px rgba(0, 0, 0, 0.6);
+  --shadow-btn: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 6px 14px -4px rgba(0, 0, 0, 0.55);
+  --shadow-pop: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 24px 60px -12px rgba(0, 0, 0, 0.72);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-chrome: var(--chrome);
+  --color-rail: var(--rail);
+  --color-nav: var(--nav);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-surface-2: var(--surface-2);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-pink: var(--pink);
+  --color-iris: var(--iris);
+  --color-star: var(--star);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-err: var(--err);
+  --color-info: var(--info);
+  --font-sans: "Inter Local", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "DaCapo CJK", sans-serif;
+  --font-mono: "JetBrains Local", "SF Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  user-select: none;
+}
+
+input,
+textarea,
+.selectable {
+  user-select: text;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+button:not(:disabled), a {
+  cursor: pointer;
+}
+
+/* Thin, quiet scrollbars */
+.scroll-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  overscroll-behavior: contain;
+}
+.scroll-quiet:hover {
+  scrollbar-color: var(--line-strong) transparent;
+}
+.scroll-quiet::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.scroll-quiet::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 99px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+.scroll-quiet:hover::-webkit-scrollbar-thumb {
+  background-color: var(--line-strong);
+}
+
+.surface-panel {
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-card);
+}
+
+.btn-raised {
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-btn);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-ring:focus-visible,
+.field:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.app-brand-icon {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(160deg, #2e2e35, #151518);
+  box-shadow: inset 0 1px 0 #ffffff24, 0 1px 2px #0000002e, 0 8px 16px -10px #00000066;
+}
+
+/* Running, and only running, gets the full pink-violet light. */
+.dot-live {
+  background: linear-gradient(135deg, var(--pink), var(--accent));
+}
+
+@keyframes ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes trigger-pulse {
+  0%, 100% { opacity: 0.22; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.07); }
+}
+
+.live-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from 210deg, var(--iris), var(--accent), var(--pink), var(--iris));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* The start button shares the same pill/circle family as its running counterpart:
+   when idle it wears a faint breathing ring, hinting at the light it will release. */
+.idle-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--pink) 24%);
+  pointer-events: none;
+  animation: trigger-pulse 3s ease-in-out infinite;
+}
+.idle-pulse:hover::after {
+  inset: -3px;
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--pink) 40%);
+  opacity: 0.85;
+  animation: none;
+}
+
+.rail-live::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 150px;
+  pointer-events: none;
+  background: linear-gradient(to top, color-mix(in srgb, var(--pink) 11%, transparent), color-mix(in srgb, var(--accent) 4%, transparent) 48%, transparent);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.rail-live[data-live="true"]::after {
+  opacity: 1;
+}
+
+@media (max-height: 560px) {
+  .rail-tile-list { gap: 0; }
+  .rail-tile { gap: 2px; padding-block: 2px 3px; }
+  .rail-tile-glyph { width: 34px; height: 34px; }
+}
+
+.log-panel { container: logs / inline-size; }
+.log-grid {
+  display: grid;
+  grid-template-columns: 78px 54px minmax(0, 1fr);
+  column-gap: 10px;
+  padding-inline: 12px;
+}
+
+@container logs (max-width: 470px) {
+  .log-wide { display: none !important; }
+}
+
+@container logs (min-width: 471px) {
+  .log-compact { display: none !important; }
+}
+
+@container logs (max-width: 360px) {
+  .log-grid {
+    grid-template-columns: 64px 46px minmax(0, 1fr);
+    column-gap: 6px;
+    padding-inline: 10px;
+  }
+}
+
+.settings-content { container: settings / inline-size; }
+
+@container settings (max-width: 390px) {
+  .settings-row-stacked { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .settings-row-stacked .settings-row-control { width: 100%; }
+  .settings-form { grid-template-columns: minmax(0, 1fr); }
+  .settings-source button { padding-inline: 4px; font-size: 11.5px; }
+  .settings-pane-title { align-items: flex-start; }
+}
+
+/* Logs stay ink on a quiet well; only warnings, errors and paths take colour. */
+.log-lvl-info, .log-info { color: var(--fg-2); }
+.log-lvl-warn, .log-warn { color: var(--warn); }
+.log-lvl-error, .log-error { color: var(--err); }
+.log-lvl-success, .log-success { color: var(--ok); }
+.log-lvl-debug, .log-debug { color: var(--fg-3); }
+.log-time { color: var(--fg-3); }
+.log-error { font-weight: 600; }
+.log-path { color: var(--info); }
+.log-url { color: var(--info); text-decoration: underline; text-underline-offset: 2px; }
+.log-number, .log-string { color: var(--fg); }
+.log-true { color: var(--ok); }
+.log-false { color: var(--err); }
+.log-none { color: var(--fg-3); font-style: italic; }
+.log-muted { color: var(--fg-3); }
+.log-bracket { color: var(--fg-2); font-weight: 600; }
