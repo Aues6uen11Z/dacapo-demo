@@ -2,6 +2,53 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Keep visibility outside the opening animation so cancellation can still fade out. */
+.light-wing {
+  mask-image: linear-gradient(to right, transparent, #000 20px);
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+.light-wing[data-active="true"] { opacity: 1; }
+.light-wing .wing-feather,
+.light-wing .wing-trails {
+  transform-origin: 0 0;
+}
+/* The canvas uses CSS pixels; its root must match the SVG root during reveal. */
+.light-wing canvas.wing-trails { transform-origin: 140px 28px; }
+.light-wing .wing-upper { --fold: -35deg; --delay: 0ms; }
+.light-wing .wing-middle { --fold: -3deg; --delay: 30ms; }
+.light-wing .wing-lower { --fold: 51deg; --delay: 80ms; }
+.light-wing[data-active="true"] .wing-feather {
+  opacity: 1;
+  animation: wing-open 820ms cubic-bezier(.18,.75,.25,1) var(--delay) both;
+}
+.light-wing[data-active="true"] .wing-trails {
+  opacity: 1;
+  animation: wing-stream 1000ms ease-out 120ms both;
+}
+.wing-flare { animation: wing-flare 600ms ease-out both; }
+.light-wing[data-paused="true"] * { animation-play-state: paused !important; }
+@keyframes wing-open {
+  from { opacity: 0; transform: rotate(var(--fold)) scale(.18,.08); }
+  22% { opacity: .7; }
+  to { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+@keyframes wing-stream {
+  from { opacity: 0; transform: scale(.15,.3); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes wing-flare {
+  from { opacity: .6; }
+  to { opacity: 0; }
+}
+.light-wing[data-still="true"],
+.light-wing[data-still="true"] * { animation: none !important; transition: none !important; }
+.light-wing[data-still="true"] .wing-flare { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .light-wing, .light-wing * { animation: none !important; transition: none !important; }
+  .light-wing .wing-flare { opacity: 0; }
+}
+
 @font-face {
   font-family: "Inter Local";
   src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
@@ -27,30 +74,29 @@
   unicode-range: U+3000-303F, U+3400-9FFF, U+FF00-FFEF;
 }
 
-/* White surfaces on a quiet grey desk. Ink carries structure; violet is kept for switches, links and focus.
-   The pink-violet light belongs to things that are running, with a faint hint of it on the start trigger. */
-:root {
+/* Pearl-white surfaces, ink controls and violet selection; pink lights up on run. */
+:root, .theme-light {
   color-scheme: light;
-  --bg: #f4f4f6;
-  --bg-2: #eaecef;
+  --bg: #f6f6f8;
+  --bg-2: #eeedf1;
   --rail: #ffffff;
   --chrome: #ffffff;
   --nav: #ffffff;
   --surface: #ffffff;
   --surface-solid: #ffffff;
-  --surface-2: #f5f5f7;
+  --surface-2: #f6f6f8;
   --elevated: #ffffff;
-  --line: #eaecef;
-  --line-strong: #d5d7de;
-  --fg: #18181b;
-  --fg-2: #4e4e56;
-  --fg-3: #6e6e78;
-  --primary: #18181b;
-  --primary-hover: #2d2d33;
+  --line: #ebeaef;
+  --line-strong: #d9d7df;
+  --fg: #211e26;
+  --fg-2: #504d58;
+  --fg-3: #686570;
+  --primary: #5834a9;
+  --primary-hover: #6a3fd0;
   --primary-fg: #ffffff;
   --accent: #7c4fe0;
   --accent-strong: #6a3fd0;
-  --accent-soft: #f2eefd;
+  --accent-soft: #f6f1fd;
   --accent-fg: #ffffff;
   --pink: #ea6bcb;
   --iris: #7fa8ff;
@@ -59,7 +105,7 @@
   --warn: #9a6200;
   --err: #c0344d;
   --info: #3566b8;
-  --log-bg: #f6f6f8;
+  --log-bg: #ffffff;
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 0 0 1px rgba(24, 24, 27, 0.055),
     0 1px 2px rgba(24, 24, 27, 0.045), 0 10px 24px -14px rgba(24, 24, 27, 0.12);
   --shadow-btn: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 0 0 1px rgba(24, 24, 27, 0.08),
@@ -70,26 +116,26 @@
 
 .dark {
   color-scheme: dark;
-  --bg: #111113;
-  --bg-2: #242429;
-  --rail: #161619;
-  --chrome: #161619;
-  --nav: #18181c;
-  --surface: #18181c;
-  --surface-solid: #18181c;
-  --surface-2: #202025;
-  --elevated: #1e1e23;
-  --line: #29292f;
-  --line-strong: #3b3b43;
-  --fg: #f4f4f5;
-  --fg-2: #b8b8c2;
-  --fg-3: #8f8f9a;
-  --primary: #f4f4f5;
-  --primary-hover: #ffffff;
-  --primary-fg: #18181b;
+  --bg: #141416;
+  --bg-2: #27272c;
+  --rail: #18181b;
+  --chrome: #1c1c20;
+  --nav: #1c1c20;
+  --surface: #1c1c20;
+  --surface-solid: #1c1c20;
+  --surface-2: #252529;
+  --elevated: #202024;
+  --line: #2e2e34;
+  --line-strong: #3e3d46;
+  --fg: #f5f4f6;
+  --fg-2: #c0bdc7;
+  --fg-3: #9a96a3;
+  --primary: #c9b6ff;
+  --primary-hover: #d8c8ff;
+  --primary-fg: #211e26;
   --accent: #b79dff;
   --accent-strong: #c9b6ff;
-  --accent-soft: #2b2545;
+  --accent-soft: #332943;
   --accent-fg: #17131f;
   --pink: #f08ad8;
   --iris: #8fb3ff;
@@ -98,7 +144,7 @@
   --warn: #e8bd72;
   --err: #f593a5;
   --info: #93b8ff;
-  --log-bg: #131316;
+  --log-bg: #17171a;
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.045) inset, 0 0 0 1px rgba(255, 255, 255, 0.06),
     0 12px 28px -16px rgba(0, 0, 0, 0.6);
   --shadow-btn: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 0 0 1px rgba(255, 255, 255, 0.1),
@@ -208,6 +254,20 @@ button:not(:disabled), a {
   box-shadow: var(--shadow-btn);
 }
 
+.btn-raised.idle-pulse:not(:disabled) { color: var(--accent-strong); }
+
+.switch-track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, var(--accent-strong), color-mix(in srgb, var(--accent) 72%, var(--pink)));
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.switch-track[aria-checked="true"]::before { opacity: 1; }
+
 .tabular {
   font-variant-numeric: tabular-nums;
 }
@@ -246,6 +306,15 @@ button:not(:disabled), a {
 /* Running, and only running, gets the full pink-violet light. */
 .dot-live {
   background: linear-gradient(135deg, var(--pink), var(--accent));
+}
+
+.instance-status-star {
+  animation: status-twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes status-twinkle {
+  24% { opacity: 0.65; transform: scale(0.72); }
+  52% { opacity: 1; transform: scale(1.12); }
 }
 
 @keyframes ring-spin {
@@ -309,6 +378,11 @@ button:not(:disabled), a {
 }
 
 .log-panel { container: logs / inline-size; }
+.log-follow > :first-child { animation: log-follow-in 150ms ease-out both; }
+@keyframes log-follow-in {
+  from { opacity: 0.45; transform: translateY(-1px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .log-grid {
   display: grid;
   grid-template-columns: 78px 54px minmax(0, 1fr);

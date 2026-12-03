@@ -46,12 +46,7 @@ function RailTile({ name }: { name: string }) {
           )}
         >
           {active && <motion.span layoutId="rail-selection" transition={spring} className="absolute -left-1.5 top-3 h-5 w-[3px] rounded-r-full bg-fg max-[700px]:-left-1" />}
-          <span className={cn("rail-tile-glyph relative grid size-9 place-items-center rounded-[10px] transition-colors duration-150", active ? "bg-bg-2" : "group-hover:bg-bg-2/70")}>
-            <InstanceGlyph ready={ready} size={20} />
-            {(state === "running" || state === "updating" || state === "failed") && (
-              <span className={cn("absolute right-0.5 top-0.5 size-2 rounded-full ring-2 ring-rail", state === "running" ? "dot-live" : state === "failed" ? "bg-err" : "bg-info")} />
-            )}
-          </span>
+          <InstanceGlyph ready={ready} state={state} className={cn("rail-tile-glyph rounded-[10px] transition-colors duration-150", active ? "bg-bg-2" : "group-hover:bg-bg-2/70")} />
           <span className={cn("w-full truncate text-center text-[12px] leading-[15px] tracking-[-0.01em]", active ? "font-semibold" : "font-medium")}>{name}</span>
         </motion.button>
       </Tooltip>

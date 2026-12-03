@@ -92,7 +92,7 @@ function InstanceNav({ inst, navId, open, onNavigate }: { inst: string; navId: s
       id={navId}
       aria-label={t("workspace.navigation")}
       className={cn(
-        "surface-panel scroll-quiet max-h-full w-[172px] shrink-0 self-start overflow-y-auto rounded-[10px] bg-nav max-[1000px]:w-[160px] max-[820px]:w-[148px]",
+        "scroll-quiet max-h-full w-[172px] shrink-0 self-start overflow-y-auto rounded-[10px] bg-nav shadow-card max-[1000px]:w-[160px] max-[820px]:w-[148px]",
         open
           ? "max-[700px]:fixed max-[700px]:bottom-3 max-[700px]:left-[68px] max-[700px]:top-3 max-[700px]:z-30 max-[700px]:w-[184px] max-[700px]:shadow-pop"
           : "max-[700px]:hidden",

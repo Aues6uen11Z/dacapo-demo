@@ -65,7 +65,7 @@ export function InstancesPane({ templates, setTemplates }: { templates: string[]
           {order.map((n) => (
             <motion.div key={n} layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="relative overflow-hidden before:absolute before:left-3.5 before:right-0 before:top-0 before:h-px before:bg-line">
               <SRow
-                icon={<span className={cn("grid size-8 shrink-0 place-items-center rounded-lg border border-line", ready[n] ? "bg-bg-2 text-fg" : "bg-surface-2 text-fg-3")}><InstanceGlyph ready={!!ready[n]} size={17} /></span>}
+                icon={<InstanceGlyph ready={!!ready[n]} state={states[n]} className={cn("rounded-[10px]", ready[n] ? "bg-bg-2 text-fg-2" : "bg-surface-2 text-fg-3")} />}
                 label={n}
                 desc={states[n] === "running" ? t("state.running") : states[n] === "failed" ? t("state.failed") : states[n] === "updating" ? t("state.updating") : ready[n] ? t("state.pending") : t("state.notReady")}
               >

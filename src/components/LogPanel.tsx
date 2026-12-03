@@ -123,8 +123,8 @@ export function LogPanel({ inst }: { inst: string }) {
           <FileText size={17} strokeWidth={1.85} className="shrink-0 text-fg" />
           <h2 id={`${id}-title`} className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-[-0.02em] text-fg">{t("home.logs")}</h2>
           <Segmented size="sm" value={level} onChange={setLevel} className="log-wide" options={levelOptions} label={t("home.severity")} />
-          <label className="log-compact relative grid size-7 cursor-pointer place-items-center rounded-lg text-fg-2 hover:bg-bg-2 hover:text-fg focus-within:ring-2 focus-within:ring-accent/30" title={t("home.severity")}>
-            <ListFilter size={15} strokeWidth={1.75} className={cn(level !== "all" && "text-fg")} />
+          <label className={cn("log-compact relative grid size-7 cursor-pointer place-items-center rounded-lg text-fg-2 transition-colors hover:bg-accent-soft hover:text-accent-strong focus-within:ring-2 focus-within:ring-accent/30", level !== "all" && "bg-accent-soft text-accent-strong")} title={t("home.severity")}>
+            <ListFilter size={15} strokeWidth={1.75} />
             <select value={level} onChange={(event) => setLevel(event.target.value as Level)} aria-label={t("home.severity")} className="absolute inset-0 cursor-pointer opacity-0">
               {levelOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
             </select>
@@ -171,8 +171,8 @@ export function LogPanel({ inst }: { inst: string }) {
         </div>
         <div className="flex h-7 shrink-0 items-center justify-between gap-2 border-t border-line/80 bg-surface-solid/60 px-3 text-[11px] text-fg-3">
           <span className="tabular min-w-0 truncate">{t("home.logCount", { count: filtered.length === logs.length ? logs.length : `${filtered.length} / ${logs.length}` })}</span>
-          <button type="button" onClick={toggleFollow} aria-pressed={pinned} title={pinned ? t("home.pauseFollow") : t("home.jumpLatest")} className="focus-ring flex h-5 shrink-0 items-center gap-1.5 rounded px-1.5 font-medium hover:bg-bg-2 hover:text-fg">
-            {pinned ? <span className={cn("size-1.5 rounded-full", live ? "dot-live" : "bg-fg-3")} /> : <ArrowDownToLine size={11.5} className="text-fg" />}
+          <button type="button" onClick={toggleFollow} aria-pressed={pinned} title={pinned ? t("home.pauseFollow") : t("home.jumpLatest")} className="log-follow focus-ring flex h-5 shrink-0 items-center gap-1.5 rounded px-1.5 font-medium transition-colors hover:bg-bg-2 hover:text-fg">
+            {pinned ? <span className={cn("size-1.5 rounded-full", live ? "dot-live" : "bg-fg-3")} /> : <ArrowDownToLine size={11.5} className="text-info" />}
             {t(pinned ? "home.follow" : "home.jumpLatest")}
             {!pinned && logs.length > seen && <span className="font-mono text-fg">+{logs.length - seen}</span>}
           </button>

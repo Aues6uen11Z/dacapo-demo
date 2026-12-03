@@ -76,7 +76,7 @@ function TaskRow({
     <div
       className={cn(
         "group flex h-[38px] items-center rounded-[8px] border bg-surface-solid pr-1.5 shadow-[0_1px_1px_rgba(24,24,27,.03)] transition-[border-color,box-shadow,background-color] duration-150",
-        active ? "border-line-strong" : "border-line-strong/85 hover:border-fg/35 hover:bg-surface-2/45 focus-within:border-fg/40",
+        active ? "border-accent/35" : "border-line-strong/85 hover:border-fg/35 hover:bg-surface-2/45 focus-within:border-fg/40",
         lifted && "border-fg/35 shadow-pop",
       )}
     >
@@ -325,16 +325,16 @@ function QueueColumn({ inst }: { inst: string }) {
       <DndContext sensors={sensors} collisionDetection={closestCorners} onDragStart={onStart} onDragOver={onOver} onDragEnd={onEnd} onDragCancel={() => setActiveId(null)}>
         <Card className="flex min-h-[112px] flex-[1.15_1_0%] flex-col overflow-hidden max-[700px]:flex-none">
           <CardHead icon={<Hourglass size={17} strokeWidth={1.85} />} title={t("home.waiting")} count={items.waiting.length}>
-            <IconButton tip={t("home.allToStopped")} onClick={() => moveAll("stopped")} disabled={!items.waiting.length}>
-              <ArrowDown size={16} strokeWidth={1.9} />
+            <IconButton tip={t("home.allToStopped")} onClick={() => moveAll("stopped")} disabled={!items.waiting.length} className="group text-accent-strong">
+              <ArrowDown size={16} strokeWidth={1.9} className="motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-y-px motion-safe:group-focus-visible:translate-y-px" />
             </IconButton>
           </CardHead>
           <DropList col="waiting" ids={items.waiting} inst={inst} label={label} empty={t("home.emptyWaiting")} entering={entering} />
         </Card>
         <Card className="flex min-h-[112px] flex-[1_1_0%] flex-col overflow-hidden max-[700px]:flex-none">
           <CardHead icon={<Ban size={17} strokeWidth={1.85} />} title={t("home.stopped")} count={items.stopped.length}>
-            <IconButton tip={t("home.allToWaiting")} onClick={() => moveAll("waiting")} disabled={!items.stopped.length}>
-              <ArrowUp size={16} strokeWidth={1.9} />
+            <IconButton tip={t("home.allToWaiting")} onClick={() => moveAll("waiting")} disabled={!items.stopped.length} className="group text-accent-strong">
+              <ArrowUp size={16} strokeWidth={1.9} className="motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:-translate-y-px motion-safe:group-focus-visible:-translate-y-px" />
             </IconButton>
           </CardHead>
           <DropList col="stopped" ids={items.stopped} inst={inst} label={label} empty={t("home.emptyStopped")} entering={entering} />

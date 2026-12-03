@@ -43,66 +43,57 @@ export function AppMark({ className }: { className?: string }) {
   );
 }
 
-/**
- * Moon phase for instance readiness:
- *   ready     -> full moon (softly shaded lunar limb + a tiny companion star glint at upper-left)
- *   not ready -> slender waning crescent with the dark limb faintly traced
- * Toggling slides the earth-shadow across the disk so the moon waxes or wanes smoothly.
- */
-export function InstanceGlyph({ ready, size = 20, className }: { ready: boolean; size?: number; className?: string }) {
+export function InstanceGlyph({ ready, state, className }: { ready: boolean; state: string | undefined; className?: string }) {
+  const star = state === "running" ? "text-accent" : state === "updating" ? "text-info" : state === "failed" ? "text-err" : null;
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const maskId = `ph${uid}`;
   const gradId = `lg${uid}`;
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id={gradId} x1="5" y1="5" x2="19.5" y2="19.5" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="currentColor" stopOpacity="1" />
-          <stop offset="0.68" stopColor="currentColor" stopOpacity="0.92" />
-          <stop offset="1" stopColor="currentColor" stopOpacity="0.62" />
-        </linearGradient>
-        <mask id={maskId}>
-          <rect width="24" height="24" fill="black" />
-          <circle cx="12.6" cy="12.6" r="7.5" fill="white" />
-          <motion.circle
-            cy={10.6}
-            r={6.9}
-            fill="black"
-            initial={false}
-            animate={{ cx: ready ? 28 : 15.35 }}
-            transition={spring}
-          />
-        </mask>
-      </defs>
-      {/* Faint dark-limb arc when waning so the crescent still reads as a phase of the full disk. */}
-      <circle
-        cx="12.6"
-        cy="12.6"
-        r="7.2"
-        stroke="currentColor"
-        strokeWidth="1"
-        opacity={ready ? 0 : 0.18}
-        style={{ transition: "opacity .25s ease" }}
-      />
-      <g mask={`url(#${maskId})`}>
-        <circle cx="12.6" cy="12.6" r="7.5" fill={`url(#${gradId})`} />
-        {/* Subtle lunar terminator shading along the lower-right limb when full, so it reads as a sphere, not a flat dot. */}
-        <path
-          d="M16.8 6.4A7.6 7.6 0 0 1 7.4 18.2 7.5 7.5 0 1 0 16.8 6.4Z"
-          fill="var(--surface-solid)"
-          opacity={ready ? 0.18 : 0}
+    <span className={cn("relative grid size-9 shrink-0 place-items-center", className)} aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <defs>
+          <linearGradient id={gradId} x1="5" y1="5" x2="19.5" y2="19.5" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="currentColor" stopOpacity="1" />
+            <stop offset="0.68" stopColor="currentColor" stopOpacity="0.92" />
+            <stop offset="1" stopColor="currentColor" stopOpacity="0.62" />
+          </linearGradient>
+          <mask id={maskId}>
+            <rect width="24" height="24" fill="black" />
+            <circle cx="12.6" cy="12.6" r="7.5" fill="white" />
+            <motion.circle
+              cy={10.6}
+              r={6.9}
+              fill="black"
+              initial={false}
+              animate={{ cx: ready ? 28 : 15.35 }}
+              transition={spring}
+            />
+          </mask>
+        </defs>
+        {/* The dark limb stays faintly visible behind the crescent. */}
+        <circle
+          cx="12.6"
+          cy="12.6"
+          r="7.2"
+          stroke="currentColor"
+          strokeWidth="1"
+          opacity={ready ? 0 : 0.18}
           style={{ transition: "opacity .25s ease" }}
         />
-      </g>
-      {/* Tiny companion four-point star at upper-left when the moon is full. */}
-      <motion.path
-        d="M5.2 3.2c.28 1.48.92 2.12 2.4 2.4-1.48.28-2.12.92-2.4 2.4-.28-1.48-.92-2.12-2.4-2.4 1.48-.28 2.12-.92 2.4-2.4Z"
-        fill="currentColor"
-        initial={false}
-        animate={{ scale: ready ? 1 : 0.3, opacity: ready ? 0.85 : 0 }}
-        transition={spring}
-        style={{ transformOrigin: "5.2px 5.6px" }}
-      />
-    </svg>
+        <g mask={`url(#${maskId})`}>
+          <circle cx="12.6" cy="12.6" r="7.5" fill={`url(#${gradId})`} />
+          <g fill="var(--surface-solid)">
+            <ellipse cx="10.1" cy="10.6" rx="2.15" ry="1.8" transform="rotate(-24 10.1 10.6)" opacity="0.4" />
+            <circle cx="15.5" cy="14.3" r="1.45" opacity="0.32" />
+            <path
+              d="M16.8 6.4A7.6 7.6 0 0 1 7.4 18.2 7.5 7.5 0 1 0 16.8 6.4Z"
+              opacity={ready ? 0.18 : 0}
+              style={{ transition: "opacity .25s ease" }}
+            />
+          </g>
+        </g>
+      </svg>
+      {star && <StarGlint className={cn("instance-status-star absolute right-0.5 top-0.5", star)} />}
+    </span>
   );
 }

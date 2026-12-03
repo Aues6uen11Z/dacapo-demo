@@ -23,7 +23,7 @@ export const Button = forwardRef<HTMLButtonElement, BtnProps>(function Button(
 ) {
   const styles = {
     primary: "bg-primary text-primary-fg shadow-[0_1px_0_rgba(255,255,255,.16)_inset,0_1px_2px_rgba(24,24,27,.2)] hover:bg-primary-hover",
-    secondary: "bg-surface-solid text-fg border border-line-strong shadow-[0_1px_0_rgba(255,255,255,.8)_inset,0_1px_2px_rgba(24,24,27,.05)] hover:bg-surface-2",
+    secondary: "bg-surface-solid text-fg border border-line-strong shadow-[0_1px_0_rgba(255,255,255,.8)_inset,0_1px_2px_rgba(24,24,27,.05)] hover:border-accent/45 hover:bg-accent-soft",
     ghost: "text-fg-2 hover:text-fg hover:bg-bg-2",
     danger: "bg-err/10 text-err hover:bg-err/15",
     tinted: "bg-bg-2 text-fg hover:bg-line",
@@ -70,9 +70,9 @@ export const IconButton = forwardRef<
       whileTap={rest.disabled ? undefined : { scale: 0.9 }}
       transition={spring}
       className={cn(
-        "focus-ring inline-flex shrink-0 items-center justify-center rounded-[8px] text-fg-2 transition-colors duration-150 hover:bg-bg-2 hover:text-fg disabled:pointer-events-none disabled:opacity-35",
+        "focus-ring inline-flex shrink-0 items-center justify-center rounded-[8px] text-fg-2 transition-colors duration-150 hover:bg-accent-soft hover:text-accent-strong disabled:pointer-events-none disabled:opacity-35",
         size === "sm" && "h-6 w-6", size === "md" && "h-7 w-7", size === "lg" && "h-9 w-9 rounded-[10px]",
-        active && "bg-bg-2 text-fg",
+        active && "bg-accent-soft text-accent-strong",
         className,
       )}
       {...(rest as HTMLMotionProps<"button">)}
@@ -95,11 +95,11 @@ export function Switch({ checked, onChange, disabled, size = "md", label }: { ch
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={cn("focus-ring relative shrink-0 rounded-full transition-colors duration-300 disabled:opacity-40", checked ? "bg-accent" : "bg-line-strong")}
+      className="switch-track focus-ring relative shrink-0 rounded-full bg-line-strong disabled:opacity-40"
       style={{ width: w, height: h }}
     >
       <motion.span
-        className="absolute top-[2px] rounded-full bg-white shadow-[0_2px_5px_rgba(0,0,0,.18),0_0_0_.5px_rgba(0,0,0,.04)]"
+        className={cn("absolute top-[2px] rounded-full bg-white shadow-[0_2px_5px_rgba(0,0,0,.18),0_0_0_.5px_rgba(0,0,0,.04)]", checked && "dark:bg-accent-fg")}
         style={{ width: h - 4, height: h - 4, left: 2 }}
         initial={false}
         animate={{ x: checked ? w - h : 0 }}
@@ -125,13 +125,14 @@ export function Segmented<T extends string>({
           className={cn(
             "focus-ring relative z-0 flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[6.5px] px-2.5 font-medium transition-colors",
             size === "sm" ? "h-6 text-[11.5px]" : "h-7 text-[12.5px]",
-            value === o.value ? "text-fg" : "text-fg-2 hover:text-fg",
+            value === o.value ? "text-accent-strong" : "text-fg-2 hover:text-accent-strong",
           )}
         >
           {value === o.value && (
             <motion.span
+              aria-hidden="true"
               layoutId={`seg-${id}`}
-              className="absolute inset-0 -z-10 rounded-[6.5px] bg-surface-solid shadow-[0_1px_2px_rgba(0,0,0,.08),0_0_0_.5px_rgba(0,0,0,.05)] dark:bg-white/[0.14]"
+              className="absolute inset-0 -z-10 rounded-[6.5px] bg-accent-soft bg-linear-to-br from-transparent to-iris/15 shadow-sm ring-1 ring-accent/35 ring-inset"
               transition={spring}
             />
           )}
@@ -379,14 +380,14 @@ export function Select({
         onKeyDown={onKeyDown}
         className={cn(
           "focus-ring flex h-8 min-w-0 items-center gap-1.5 rounded-[8px] border bg-surface-solid pl-2.5 pr-2 text-left text-[13px] shadow-[0_1px_2px_rgba(24,24,27,.04)] transition-colors hover:bg-surface-2 disabled:opacity-55 dark:bg-white/[0.04]",
-          invalid ? "border-err/60" : "border-line-strong",
+          invalid ? "border-err/60" : open ? "border-accent/60" : "border-line-strong",
           className,
         )}
       >
         <span className={cn("min-w-0 flex-1 truncate", !current && "text-fg-3")}>
           {current ? current.label : placeholder ?? (String(value ?? "") || "—")}
         </span>
-        <ChevronsUpDown size={13} className="shrink-0 text-fg-3" />
+        <ChevronsUpDown size={13} className={cn("shrink-0 transition-colors", open ? "text-accent-strong" : "text-fg-3")} />
       </button>
       <Popover open={open} onClose={close} anchor={btnRef} align="stretch" width={160}>
         <div role="listbox" aria-label={label} className="scroll-quiet max-h-60 overflow-y-auto py-0.5">
@@ -402,9 +403,9 @@ export function Select({
                 onMouseEnter={() => !o.disabled && setCursor(i)}
                 onClick={() => { if (!o.disabled) { onChange(o.value); setOpen(false); btnRef.current?.focus({ preventScroll: true }); } }}
                 className={cn(
-                  "flex h-7 items-center gap-2 rounded-[6px] px-2 text-[13px] transition-colors",
+                  "flex h-7 items-center gap-2 rounded-[6px] px-2 text-[13px] text-fg transition-colors",
                   o.disabled ? "opacity-40" : "cursor-pointer",
-                  hi && !o.disabled ? "bg-bg-2 text-fg" : "text-fg",
+                  hi && !o.disabled && "bg-accent-soft",
                 )}
               >
                 <Check size={13} strokeWidth={2.2} className={cn("shrink-0 text-accent", sel ? "opacity-100" : "opacity-0")} />

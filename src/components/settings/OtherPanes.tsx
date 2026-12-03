@@ -104,12 +104,12 @@ export function NotificationPane() {
 
 function ThemePreview({ mode }: { mode: "light" | "dark" | "auto" }) {
   const pane = (dark: boolean) => (
-    <div className={cn("flex h-full w-full gap-1 p-1.5", dark ? "bg-[#18181b]" : "bg-[#f4f4f5]")}>
-      <div className={cn("w-3 rounded-[3px]", dark ? "bg-white/10" : "bg-white")} />
+    <div className={cn("flex h-full w-full gap-1 bg-bg p-1.5", dark ? "dark" : "theme-light")}>
+      <div className="w-3 rounded-[3px] bg-nav" />
       <div className="flex flex-1 flex-col gap-1">
-        <div className={cn("h-3 rounded-[3px]", dark ? "bg-white/10" : "bg-white")} />
-        <div className={cn("flex-1 rounded-[3px]", dark ? "bg-white/[0.07]" : "bg-white")}>
-          <div className="m-1 h-1 w-6 rounded-full bg-[#a1a1aa]" />
+        <div className="h-3 rounded-[3px] bg-surface-solid" />
+        <div className="flex-1 rounded-[3px] bg-[var(--log-bg)]">
+          <div className="m-1 h-1 w-6 rounded-full bg-accent" />
         </div>
       </div>
     </div>
